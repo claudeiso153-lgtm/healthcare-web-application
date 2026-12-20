@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const API_BASE = (window.LIFELINE_API_URL || 'http://localhost:4000/api').replace(/\/+$/, '');
+  const API_BASE = (window.LIFELINE_API_URL || 'https://healthcare-web-application-47py.onrender.com/api').replace(/\/+$/, '');
   const TOKEN_KEY = 'lifeline-token';
   const USER_KEY = 'lifeline-user';
 
