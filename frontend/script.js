@@ -402,11 +402,27 @@
     if (!patient) return;
     if (patient.hospitalId) { showToast('A hospital is already matched to this case.'); return; }
     await guarded(async () => {
-      const near = (bedType) => API.nearbyFacilities({ lat: patient.lat, lng: patient.lng, radiusKm: 1000, emergencyCapable: true, minAvailableBeds: 1, ...(bedType ? { bedType } : {}) });
-      let candidates = await near(PREFERRED_BED[patient.type]);
-      if (!candidates.length) candidates = await near();
-      const target = candidates.find(h => h.type === 'HOSPITAL') || candidates[0];
-      if (!target) { showToast('No hospital with reported available beds was found.', true); return; }
+      const near = (bedType) => API.nearbyFacilities({ lat: patient.lat, lng: patient.lng, radiusKm: 2000, emergencyCapable: true, minAvailableBeds: 1, ...(bedType ? { bedType } : {}) });
+      let candidates = [];
+      try {
+        candidates = await near(PREFERRED_BED[patient.type]);
+        if (!candidates.length) candidates = await near();
+      } catch (err) {
+        if (err.status === 401) throw err;
+        console.warn('Nearby search failed, falling back to loaded facilities:', err.message);
+      }
+      candidates = candidates.filter(h => Number(h.totalAvailableBeds) > 0);
+      let target = candidates.find(h => h.type === 'HOSPITAL') || candidates[0];
+      if (!target) {
+        // Fallback: rank the facilities already loaded on screen by distance.
+        const ranked = data.hospitals.filter(h => h.beds > 0).map(h => ({ ...h, distanceKm: Math.round(haversineKm(patient.lat, patient.lng, h.lat, h.lng) * 100) / 100 })).sort((a, b) => a.distanceKm - b.distanceKm);
+        target = ranked.find(h => h.emergencyCapable && h.type === 'HOSPITAL') || ranked.find(h => h.emergencyCapable) || ranked[0];
+      }
+      if (!target) {
+        const withBeds = data.hospitals.filter(h => h.beds > 0).length;
+        showToast(`No facility has free beds (${withBeds} of ${data.hospitals.length} report beds). Check bed counts in the database.`, true);
+        return;
+      }
       await API.dispatchEmergency(patient.id, { destinationHospitalId: target.id, autoAssignNearest: false, note: `Matched with ${target.name} (${target.distanceKm} km away).` });
       await refreshAll();
       showToast(`Matched ${patient.name} with ${target.name} (${target.distanceKm} km).`);
