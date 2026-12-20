@@ -1,0 +1,33 @@
+# MedLink Backend
+
+Node.js + Express + TypeScript backend for emergency medical handling, severity-based triage sorting, hospital/bed/medicine discovery, and remote-area coordination between patients, ambulances, and doctors.
+
+## Quick Start
+
+```bash
+npm install
+npm run db:setup   # generates Prisma client, creates SQLite DB, seeds demo data
+npm run dev        # starts server on http://localhost:4000
+```
+
+- **Swagger UI:** `http://localhost:4000/api/docs`
+- **OpenAPI JSON:** `http://localhost:4000/api/openapi.json`
+- **Health Check:** `http://localhost:4000/api/health`
+- **Frontend Hookup Guide:** see `FRONTEND_INTEGRATION.md`
+
+## Core Capabilities
+
+1. **Medical Emergencies (`POST /api/emergencies`)**: Guest- or auth-friendly SOS reporting with automatic nearest ambulance & hospital-with-beds recommendation and audit event timeline.
+2. **Severity Triage Sorting (`src/services/triage.service.ts`)**: Explainable 0–100 score from symptoms, vitals (SpO2, HR, BP, temp, respiratory rate, consciousness), age, and remote access risk. Active queue (`/api/emergencies/queue`) sorts `severityScore DESC, createdAt ASC`.
+3. **Facility, Bed & Medicine Locator (`/api/facilities/nearby`, `/api/medicines`)**: Haversine distance search filtering by facility type, bed type & minimum count, medicine stock, emergency capability, and rural outposts.
+4. **Remote Coordination (`/api/consultations`, `/api/medicine-deliveries`, `/api/ambulances`)**: Urgency-sorted doctor advisory threads with one-click emergency escalation, prescription approval, atomic stock-decrementing remote medicine dispatch via ambulances/rural bikes, and live GPS updates.
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server with hot reload |
+| `npm run build` | Compile TypeScript to `dist/` |
+| `npm start` | Run compiled production build |
+| `npm run db:setup` | Generate Prisma client + push schema + seed sample data |
+| `npm run db:reset` | Reset SQLite database and re-seed |
