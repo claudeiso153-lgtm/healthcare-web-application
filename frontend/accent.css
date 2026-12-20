@@ -1,0 +1,37 @@
+/* LIFELINE — accent palettes + living background */
+html{--ac-1:#10b981;--ac-2:#34d399;--ac-3:#6ee7b7;--ac-d:#047857;--a1:16,185,129;--a2:52,211,153;--a3:110,231,183;--ad:4,120,87;--sp:0;--mx:50%;--my:30%}
+html[data-accent="aurora"]{--ac-1:#8b5cf6;--ac-2:#a78bfa;--ac-3:#c4b5fd;--ac-d:#6d28d9;--a1:139,92,246;--a2:167,139,250;--a3:196,181,253;--ad:109,40,217}
+html[data-accent="ocean"]{--ac-1:#0ea5e9;--ac-2:#38bdf8;--ac-3:#7dd3fc;--ac-d:#0369a1;--a1:14,165,233;--a2:56,189,248;--a3:125,211,252;--ad:3,105,161}
+html[data-accent="sunset"]{--ac-1:#f97316;--ac-2:#fb923c;--ac-3:#fdba74;--ac-d:#c2410c;--a1:249,115,22;--a2:251,146,60;--a3:253,186,116;--ad:194,65,12}
+html[data-accent="gold"]{--ac-1:#d4a437;--ac-2:#e8c56a;--ac-3:#f3dc9f;--ac-d:#8a6510;--a1:212,164,55;--a2:232,197,106;--a3:243,220,159;--ad:138,101,16}
+html{--emerald:var(--ac-1);--emerald-bright:var(--ac-2);--emerald-glow:var(--ac-3);--teal:var(--ac-1);--teal-dark:var(--ac-2);--green:var(--ac-2)}
+html[data-theme="light"]{--emerald:var(--ac-d);--emerald-bright:var(--ac-d);--emerald-glow:var(--ac-1);--teal:var(--ac-d);--teal-dark:var(--ac-d);--green:var(--ac-d)}
+html,body{transition:background-color .6s}
+
+/* Living background: cursor-follow aurora + spotlight dot grid, tinted by scroll */
+#aurora{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.9}
+html[data-theme="light"] #aurora{mix-blend-mode:multiply;opacity:.75}
+#aurora i{position:absolute;left:0;top:0;width:62vmax;height:62vmax;margin:-31vmax 0 0 -31vmax;border-radius:50%;will-change:transform;filter:hue-rotate(calc(var(--sp)*170deg))}
+#aurora .b1{background:radial-gradient(circle,rgba(var(--a1),.20),transparent 62%)}
+#aurora .b2{background:radial-gradient(circle,rgba(var(--a2),.14),transparent 60%);filter:hue-rotate(calc(var(--sp)*170deg + 70deg))}
+#aurora .b3{background:radial-gradient(circle,rgba(34,211,238,.10),transparent 60%);filter:hue-rotate(calc(var(--sp)*-120deg))}
+html[data-theme="light"] #aurora .b1{background:radial-gradient(circle,rgba(var(--a1),.16),transparent 62%)}
+html[data-theme="light"] #aurora .b2{background:radial-gradient(circle,rgba(var(--a2),.12),transparent 60%)}
+#aurora .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(var(--a2),.95) 1.3px,transparent 1.8px);background-size:30px 30px;-webkit-mask-image:radial-gradient(circle 190px at var(--mx) var(--my),#000,transparent);mask-image:radial-gradient(circle 190px at var(--mx) var(--my),#000,transparent);opacity:.5}
+html[data-theme="light"] #aurora .grid{background-image:radial-gradient(rgba(var(--ad),.9) 1.3px,transparent 1.8px)}
+
+/* Tilt + glare + magnetic */
+.tilt{position:relative;transform-style:preserve-3d}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 200px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 70%);opacity:0;transition:opacity .35s}
+html[data-theme="light"] .tilt::after{background:radial-gradient(circle 200px at var(--gx,50%) var(--gy,0%),rgba(var(--a1),.13),transparent 70%)}
+.tilt:hover::after{opacity:1}
+
+/* Palette dock */
+.dock{position:fixed;left:18px;bottom:18px;z-index:150;display:flex;align-items:center;gap:6px;padding:7px;border-radius:99px;background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 32px -10px rgba(0,0,0,.4)}
+.dock button{width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 0 2px transparent,0 0 0 4px transparent;transition:transform .4s var(--ease),box-shadow .3s}
+.dock button:hover{transform:scale(1.2)}
+.dock button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c1)}
+.dock b{font:600 11px var(--font-mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ease),margin .5s}
+.dock:hover b,.dock.flash b{max-width:90px;margin:0 8px 0 4px}
+@media (max-width:640px){.dock{left:50%;transform:translateX(-50%);bottom:12px}}
+@media (prefers-reduced-motion:reduce){#aurora i{filter:none}}

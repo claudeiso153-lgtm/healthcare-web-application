@@ -1,0 +1,70 @@
+/* LIFELINE — motion layer (additive; loaded after landing.css) */
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;pointer-events:none}
+#splash::before,#splash::after{content:"";position:absolute;left:0;right:0;height:50%;background:var(--bg);transition:transform .9s var(--ease) .15s}
+#splash::before{top:0}#splash::after{bottom:0}
+#splash.go::before{transform:translateY(-101%)}#splash.go::after{transform:translateY(101%)}
+#splash .sp-in{position:relative;z-index:1;text-align:center;transition:opacity .3s}
+#splash.go .sp-in{opacity:0}
+#splash svg{width:min(70vw,460px);height:80px;overflow:visible}
+#splash path{fill:none;stroke:var(--emerald-bright);stroke-width:2.4;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 8px var(--emerald-bright));animation:spDraw 1.1s var(--ease) forwards}
+#splash b{display:block;font:700 15px var(--font-mono);letter-spacing:.5em;color:var(--emerald-glow);opacity:0;animation:spIn .5s .7s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}@keyframes spIn{to{opacity:1}}
+
+.hero-title .ch{display:inline-block;opacity:0;transform:translateY(.7em) rotateX(-60deg);animation:chIn .7s var(--ease) forwards;animation-delay:calc(var(--d,0s) + var(--i)*.03s)}
+@keyframes chIn{to{opacity:1;transform:none}}
+.accent-gradient{display:inline-block;transform-origin:center}
+.accent-gradient.beat{animation:beat .6s ease-out}
+@keyframes beat{0%{transform:scale(1)}18%{transform:scale(1.045)}34%{transform:scale(.99)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+.cursor-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(var(--a3),.7);border-radius:50%;pointer-events:none;z-index:998;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s;mix-blend-mode:screen}
+.cursor-ring.hot{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(var(--a2),.12)}
+.cursor-ring.down{width:20px;height:20px;margin:-10px 0 0 -10px;border-color:var(--rose)}
+@media (pointer:coarse){.cursor-ring{display:none}}
+
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--emerald-bright);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav-links a.on{color:var(--ink)}.nav-links a.on::after{transform:scaleX(1)}
+
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn-emerald,.btn-glass,.nav-cta,.preset-btn{position:relative;overflow:hidden}
+
+.layer-before .hud-card{animation:glitch 5s infinite steps(1)}
+.layer-before .hud-card:nth-child(2){animation-delay:1.3s}.layer-before .hud-card:nth-child(3){animation-delay:2.9s}
+@keyframes glitch{0%,92%,100%{transform:none;filter:none}93%{transform:translateX(-3px);filter:hue-rotate(40deg)}95%{transform:translateX(4px) skewX(-2deg)}97%{transform:translateX(-1px)}}
+
+.surge{background:linear-gradient(135deg,rgba(244,63,94,.25),rgba(245,158,11,.2));border:1px solid rgba(244,63,94,.5);color:#fecdd3}
+.surge:hover{box-shadow:0 0 28px rgba(244,63,94,.35)}
+
+/* Golden hour — scroll-driven */
+.gh{height:320vh;position:relative}
+.gh-stick{position:sticky;top:0;height:100vh;display:grid;align-items:center;overflow:hidden}
+.gh-grid{display:grid;grid-template-columns:1fr minmax(260px,380px) 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.gh h2{font:700 clamp(30px,4.6vw,56px)/1.05 var(--font-display);letter-spacing:-.02em;margin:0 0 14px}
+.gh-ring{position:relative;aspect-ratio:1}
+.gh-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.gh-ring circle{fill:none;stroke-width:6}
+.gh-ring .tr{stroke:rgba(255,255,255,.07)}
+.gh-ring .pr{stroke:var(--emerald-bright);stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(var(--a2),.7));stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transition:stroke .4s}
+.gh-ring.late .pr{stroke:var(--rose);filter:drop-shadow(0 0 10px rgba(244,63,94,.7))}
+.gh-clock{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gh-clock strong{font:700 clamp(44px,7vw,76px)/1 var(--font-mono);letter-spacing:-.04em}
+.gh-clock small{color:var(--muted);font:500 13px var(--font-mono);margin-top:8px}
+.gh-col h3{font:600 13px var(--font-mono);color:var(--muted);margin:0 0 14px}
+.gh-col ul{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line-soft);display:grid;gap:18px}
+.gh-col li{position:relative;opacity:.28;transform:translateX(-8px);transition:all .5s var(--ease)}
+.gh-col li::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--muted-2);transition:all .4s}
+.gh-col li.on{opacity:1;transform:none}
+.gh-col.ok li.on::before{background:var(--emerald-bright);border-color:var(--emerald-bright);box-shadow:0 0 12px var(--emerald-bright)}
+.gh-col.bad li.on::before{background:var(--rose);border-color:var(--rose);box-shadow:0 0 12px var(--rose)}
+.gh-col li b{display:block;font:600 12px var(--font-mono);color:var(--muted)}
+.gh-col li span{font-size:15px}
+@media (max-width:900px){.gh{height:380vh}.gh-grid{grid-template-columns:1fr;gap:14px}.gh-ring{width:150px;margin:auto}.gh-col ul{gap:8px}.gh-col li span{font-size:13px}.gh-intro p{display:none}}
+
+/* Dashboard polish */
+.view.active .panel{animation:pIn .6s var(--ease) both}
+.view.active .panel:nth-of-type(2){animation-delay:.08s}.view.active .panel:nth-of-type(3){animation-delay:.16s}
+@keyframes pIn{from{opacity:0;transform:translateY(14px)}}
+.stat-value.tick{animation:tick .5s var(--ease)}
+@keyframes tick{40%{transform:scale(1.12);color:var(--emerald-glow)}}
+@media (prefers-reduced-motion:reduce){#splash,.cursor-ring{display:none}.hero-title .ch{opacity:1;transform:none;animation:none}.gh{height:auto}.gh-stick{position:static;height:auto;padding:80px 0}.gh-col li{opacity:1;transform:none}.layer-before .hud-card{animation:none}}

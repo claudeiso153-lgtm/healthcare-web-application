@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040a08">
+  <meta name="description" content="LIFELINE — Intelligent Emergency Healthcare Coordination. When systems collapse, LIFELINE keeps people alive.">
+  <title>LIFELINE — Emergency Response &amp; Human Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="accent.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("lifeline-theme")||"light";document.documentElement.dataset.accent=localStorage.getItem("lifeline-accent")||"emerald"}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <script src="theme.js" defer></script>
+  <script src="accent.js" defer></script>
+  <script src="live.js" defer></script>
+  <script src="landing.js" defer></script>
+  <script src="fx.js" defer></script>
+</head>
+<body>
+  <!-- Custom subtle cursor glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Minimal top scroll line -->
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+  <!-- SVG Icon Sprite -->
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 11.3-8.8 11.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.4Z"/><path d="M4 12h4l2-3 3 6 2-3h5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 21v-4h6v4M12 7v6M9 10h6"/></symbol>
+    <symbol id="i-ambulance" viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/><path d="M7 11.5h4.5M9.25 9.25v4.5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5"/></symbol>
+  </svg>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="nav-shell" id="navShell">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a class="brand" href="#hero" aria-label="LIFELINE home">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+        <span class="brand-text">LIFELINE</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#compare">Crisis vs Response</a>
+        <a href="#radar">Live Dispatch</a>
+        <a href="#pillars">Core System</a>
+      </div>
+
+      <a class="nav-cta magnetic" href="dashboard.html">
+        <span>Enter Console</span>
+        <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         1. CINEMATIC HERO + INTERACTIVE PARTICLE MESH
+         ================================================================ -->
+    <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-beam" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="mission-pill reveal-hero">
+          <span class="live-dot"></span>
+          <span>MISSION 02</span>
+          <span class="sep">·</span>
+          <span class="muted">HEALTHCARE, EMERGENCY RESPONSE &amp; HUMAN SAFETY</span>
+        </div>
+
+        <h1 class="hero-title reveal-hero delay-1">
+          When systems collapse,<br>
+          <span class="accent-gradient">LIFELINE</span> keeps people alive.
+        </h1>
+
+        <p class="hero-desc reveal-hero delay-2">
+          An intelligent emergency coordination layer uniting patient triage, hospital bed visibility, ambulance dispatch, and critical medical supplies—built for zero-failure response.
+        </p>
+
+        <div class="hero-actions reveal-hero delay-3">
+          <a class="btn-emerald magnetic" href="dashboard.html">
+            Launch Command Console
+            <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <button class="btn-glass magnetic" id="triggerRadarBtn" type="button">
+            <svg aria-hidden="true"><use href="#i-bolt"/></svg>
+            Simulate Emergency
+          </button>
+        </div>
+
+        <!-- Live Animated ECG Strip -->
+        <div class="hero-ecg-wrap reveal-hero delay-4" aria-hidden="true">
+          <svg class="hero-ecg" viewBox="0 0 1200 100" preserveAspectRatio="none">
+            <path class="ecg-base" d="M0,55 L170,55 L196,55 L214,42 L230,68 L250,12 L270,90 L288,44 L308,55 L500,55 L524,55 L540,40 L558,70 L578,16 L598,86 L618,45 L638,55 L840,55 L864,55 L880,42 L898,68 L918,14 L938,88 L958,44 L978,55 L1200,55"/>
+            <path class="ecg-glow" d="M0,55 L170,55 L196,55 L214,42 L230,68 L250,12 L270,90 L288,44 L308,55 L500,55 L524,55 L540,40 L558,70 L578,16 L598,86 L618,45 L638,55 L840,55 L864,55 L880,42 L898,68 L918,14 L938,88 L958,44 L978,55 L1200,55"/>
+          </svg>
+          <div class="ecg-caption mono">
+            <span><i class="live-dot tiny"></i> LIVE NETWORK VITALS</span>
+            <span id="heroPulseRate">72 BPM · 4 HOSPITALS LINKED · 5 UNITS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll to interact</span>
+        <div class="scroll-mouse"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. INTERACTIVE DRAG SLIDER: SYSTEM COLLAPSE vs LIFELINE
+         ================================================================ -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / BEFORE &amp; AFTER</p>
+          <h2>Drag to stabilize the crisis</h2>
+          <p class="sub">Slide across to see how LIFELINE transforms fractured emergency chaos into coordinated, real-time precision.</p>
+        </div>
+
+        <div class="compare-stage reveal" id="compareStage" aria-label="Interactive crisis comparison slider">
+          <!-- BASE LAYER: LIFELINE RESPONSE (RIGHT / REVEALED) -->
+          <div class="compare-layer layer-after">
+            <div class="layer-tag tag-emerald"><i class="live-dot tiny"></i> WITH LIFELINE PROTOCOL</div>
+            <div class="layer-grid">
+              <div class="hud-card ok">
+                <div class="hud-top"><span>TRIAGE QUEUE</span><span class="mono ok-text">SYNCED</span></div>
+                <div class="hud-big">04<small> prioritized</small></div>
+                <div class="hud-bars">
+                  <div class="hbar ok"><span style="width:92%"></span></div>
+                  <div class="hbar ok"><span style="width:76%"></span></div>
+                  <div class="hbar ok"><span style="width:64%"></span></div>
+                </div>
+                <p>Critical trauma &amp; cardiac cases instantly pinned to the top.</p>
+              </div>
+              <div class="hud-card ok">
+                <div class="hud-top"><span>HOSPITAL BEDS</span><span class="mono ok-text">96 OPEN</span></div>
+                <div class="hud-big">19<small> ICU ready</small></div>
+                <div class="hud-chips">
+                  <span class="hchip ok">Harbourview · 42</span>
+                  <span class="hchip ok">Northgate · 27</span>
+                  <span class="hchip ok">St. Catherine · 18</span>
+                </div>
+                <p>Specialty bed visibility eliminates blind ambulance rerouting.</p>
+              </div>
+              <div class="hud-card ok">
+                <div class="hud-top"><span>DISPATCH ROUTE</span><span class="mono ok-text">LOCKED</span></div>
+                <div class="hud-big">3.2<small> min avg</small></div>
+                <div class="hud-status-line"><svg aria-hidden="true"><use href="#i-check"/></svg> AMB-04 en route · Handoff confirmed</div>
+                <p>Nearest unit assigned and automatically freed on arrival.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOP CLIPPED LAYER: SYSTEM COLLAPSE (LEFT) -->
+          <div class="compare-layer layer-before" id="layerBefore">
+            <div class="layer-tag tag-rose"><i class="danger-dot"></i> SYSTEM COLLAPSE</div>
+            <div class="layer-grid">
+              <div class="hud-card danger">
+                <div class="hud-top"><span>TRIAGE QUEUE</span><span class="mono danger-text">OVERFLOW</span></div>
+                <div class="hud-big">??<small> unranked</small></div>
+                <div class="hud-bars">
+                  <div class="hbar danger"><span style="width:98%"></span></div>
+                  <div class="hbar danger"><span style="width:88%"></span></div>
+                  <div class="hbar danger"><span style="width:94%"></span></div>
+                </div>
+                <p>Critical patients buried in manual paper &amp; phone call logs.</p>
+              </div>
+              <div class="hud-card danger">
+                <div class="hud-top"><span>HOSPITAL BEDS</span><span class="mono danger-text">BLIND</span></div>
+                <div class="hud-big">0<small> visibility</small></div>
+                <div class="hud-chips">
+                  <span class="hchip danger">Signal Lost</span>
+                  <span class="hchip danger">No Sync</span>
+                  <span class="hchip danger">Full?</span>
+                </div>
+                <p>No live way to know which facility still has ICU or oxygen.</p>
+              </div>
+              <div class="hud-card danger">
+                <div class="hud-top"><span>DISPATCH ROUTE</span><span class="mono danger-text">STALLED</span></div>
+                <div class="hud-big">42+<small> min delay</small></div>
+                <div class="hud-status-line danger"><svg aria-hidden="true"><use href="#i-alert"/></svg> Ambulance stranded · Facility unreachable</div>
+                <p>Shortages and broken comms turn treatable injuries fatal.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DRAG HANDLE -->
+          <div class="compare-divider" id="compareDivider" role="slider" tabindex="0" aria-label="Comparison slider" aria-valuemin="8" aria-valuemax="92" aria-valuenow="48">
+            <span class="compare-handle">
+              <svg aria-hidden="true"><use href="#i-grip"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="compare-quick">
+          <button class="cq-btn" data-snap="86" type="button">View Collapse</button>
+          <button class="cq-btn active" data-snap="50" type="button">Split View</button>
+          <button class="cq-btn" data-snap="12" type="button">Activate LIFELINE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. INTERACTIVE LIVE DISPATCH RADAR SANDBOX
+         ================================================================ -->
+    <section class="section section-radar" id="radar">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <p class="eyebrow">02 / INTERACTIVE COMMAND RADAR</p>
+            <h2>Click anywhere to dispatch a rescue</h2>
+            <p class="sub">Tap the radar map or trigger a case preset—watch LIFELINE lock onto the best specialty hospital and launch an ambulance in real time.</p>
+          </div>
+
+          <div class="preset-row">
+            <button class="preset-btn rose" data-spawn="Trauma" type="button">+ Trauma</button>
+            <button class="preset-btn amber" data-spawn="Cardiac" type="button">+ Cardiac</button>
+            <button class="preset-btn emerald" data-spawn="Respiratory" type="button">+ Respiratory</button>
+            <button class="preset-btn ghost" id="clearRadarBtn" type="button" aria-label="Reset radar">
+              <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="radar-layout reveal">
+          <!-- Interactive Tactical Radar -->
+          <div class="radar-frame" id="radarFrame">
+            <div class="radar-sweep" aria-hidden="true"></div>
+            <canvas id="radarCanvas" aria-label="Interactive emergency dispatch radar. Click anywhere to simulate an emergency request."></canvas>
+            <div class="radar-overlay-top mono">
+              <span><i class="live-dot tiny"></i> SECTOR GRID · LIVE</span>
+              <span>CLICK MAP TO PING</span>
+            </div>
+            <div class="radar-legend mono">
+              <span><i class="dot-h"></i> Hospital</span>
+              <span><i class="dot-a"></i> Unit</span>
+              <span><i class="dot-e"></i> Emergency</span>
+            </div>
+          </div>
+
+          <!-- Live Telemetry HUD Panel -->
+          <aside class="radar-hud">
+            <div class="hud-stats-row">
+              <div class="mini-kpi">
+                <span class="mono" id="hudDispatched">0</span>
+                <small>Dispatched</small>
+              </div>
+              <div class="mini-kpi">
+                <span class="mono" id="hudBeds">96</span>
+                <small>Open Beds</small>
+              </div>
+              <div class="mini-kpi">
+                <span class="mono" id="hudSaved">0</span>
+                <small>Handoffs</small>
+              </div>
+            </div>
+
+            <div class="hud-active-card" id="hudActiveCard">
+              <div class="hac-badge mono" id="hacBadge">STANDBY · READY</div>
+              <h3 id="hacTitle">Awaiting emergency ping</h3>
+              <p id="hacDesc">Click anywhere on the tactical radar or pick a preset button to launch a real-time simulated rescue.</p>
+              <div class="hac-grid mono" id="hacGrid">
+                <div><span>NEAREST HUB</span><strong>4 Online</strong></div>
+                <div><span>UNITS READY</span><strong id="hacUnits">5 Active</strong></div>
+              </div>
+            </div>
+
+            <div class="hud-feed-head mono">
+              <span>LIVE EVENT STREAM</span>
+              <span class="ok-text">AUTO-ROUTING</span>
+            </div>
+            <div class="hud-feed mono" id="hudFeed">
+              <div class="feed-item"><span>[SYS]</span> Radar grid calibrated — 4 specialty hospitals synced.</div>
+              <div class="feed-item"><span>[SYS]</span> Click map to test real-time triage &amp; dispatch.</div>
+            </div>
+
+            <a class="btn-emerald btn-full magnetic" href="dashboard.html">
+              Open Full Coordination Dashboard
+              <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. THREE-PILLAR INTERACTIVE CAPABILITY CARDS
+         ================================================================ -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">03 / CORE ARCHITECTURE</p>
+          <h2>Three systems. One calm interface.</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card tilt-card reveal">
+            <div class="pillar-icon emerald"><svg aria-hidden="true"><use href="#i-activity"/></svg></div>
+            <h3>Intelligent Triage</h3>
+            <p>Instant priority ranking surfaces Critical, Urgent, and Standard emergencies before queues overflow.</p>
+            <div class="micro-triage">
+              <span class="mt-row"><i class="mt-dot rose"></i><b>Critical</b><em class="mono">P1 · IMMEDIATE</em></span>
+              <span class="mt-row"><i class="mt-dot amber"></i><b>Urgent</b><em class="mono">P2 · &lt;10 MIN</em></span>
+              <span class="mt-row"><i class="mt-dot blue"></i><b>Standard</b><em class="mono">P3 · MONITOR</em></span>
+            </div>
+          </article>
+
+          <article class="pillar-card tilt-card reveal delay-1">
+            <div class="pillar-icon cyan"><svg aria-hidden="true"><use href="#i-hospital"/></svg></div>
+            <h3>Bed &amp; Supply Sync</h3>
+            <p>Real-time visibility into open ICU beds, specialty wards, oxygen cylinders, and critical medicines.</p>
+            <div class="micro-bars">
+              <div class="mb-item"><span class="mono">ICU BEDS</span><div class="mb-track"><i style="--pct:72%"></i></div></div>
+              <div class="mb-item"><span class="mono">OXYGEN</span><div class="mb-track warn"><i style="--pct:34%"></i></div></div>
+              <div class="mb-item"><span class="mono">TRAUMA</span><div class="mb-track"><i style="--pct:84%"></i></div></div>
+            </div>
+          </article>
+
+          <article class="pillar-card tilt-card reveal delay-2">
+            <div class="pillar-icon gold"><svg aria-hidden="true"><use href="#i-ambulance"/></svg></div>
+            <h3>Coordinated Dispatch</h3>
+            <p>Pairs matched cases with available response units, tracks transport state, and releases units on arrival.</p>
+            <div class="micro-route">
+              <span class="mr-node">INTAKE</span>
+              <span class="mr-line"><i></i></span>
+              <span class="mr-node">UNIT</span>
+              <span class="mr-line"><i></i></span>
+              <span class="mr-node end">ICU</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOLDEN HOUR: scroll-driven clock -->
+    <section class="gh" id="golden" aria-label="The first hour of an emergency">
+      <div class="gh-stick"><div class="container gh-grid">
+        <div class="gh-col bad"><h3>MANUAL COORDINATION</h3><ul>
+          <li data-t="0"><b>00 min</b><span>Call received, details on paper</span></li>
+          <li data-t="14"><b>14 min</b><span>Phoning hospitals for a free bed</span></li>
+          <li data-t="31"><b>31 min</b><span>Patient still unplaced</span></li>
+          <li data-t="42"><b>42+ min</b><span>Ambulance stranded</span></li></ul></div>
+        <div class="gh-ring"><svg viewBox="0 0 300 300"><circle class="tr" cx="150" cy="150" r="140"/><circle class="pr" cx="150" cy="150" r="140"/></svg>
+          <div class="gh-clock"><strong id="ghClock">00:00</strong><small>minutes since the call</small></div></div>
+        <div class="gh-col ok"><h3>WITH LIFELINE</h3><ul>
+          <li data-t="0"><b>00 min</b><span>Case registered and ranked</span></li>
+          <li data-t="3"><b>03 min</b><span>Nearest unit assigned</span></li>
+          <li data-t="9"><b>09 min</b><span>Hospital matched, bed reserved</span></li>
+          <li data-t="22"><b>22 min</b><span>Handoff confirmed, unit freed</span></li></ul></div>
+      </div>
+      <div class="container gh-intro" style="position:absolute;top:11vh;left:0;right:0;text-align:center"><h2>The first hour decides everything.</h2></div></div>
+    </section>
+
+    <!-- ================================================================
+         5. FINAL CINEMATIC CTA
+         ================================================================ -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <p class="eyebrow">DEMO READY · ZERO SETUP</p>
+          <h2>Experience the full command console.</h2>
+          <p class="sub">Register emergencies, match specialty hospitals, dispatch ambulances, and track supplies live inside your browser.</p>
+          <div class="cta-btns">
+            <a class="btn-emerald btn-lg magnetic" href="dashboard.html">
+              Launch LIFELINE Console
+              <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span class="brand-mini"><i class="live-dot tiny"></i> <strong>LIFELINE</strong> · Emergency Response Network</span>
+      <span class="mono muted-foot">HACKATHON PROTOTYPE · MISSION 02 · FICTIONAL DEMO DATA</span>
+    </div>
+  </footer>
+</body>
+</html>
